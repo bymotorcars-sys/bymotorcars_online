@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By Motorcars – L’automobile en toute confiance</title>
+<meta name="description" content="By Motorcars : véhicules d’occasion sélectionnés, vendus en toute transparence.">
+<style>
+:root{
+  --carbon:#131313; --panel:#1a1a1c; --line:#3a3c40;
+  --silver-hi:#f4f5f7; --silver:#b9bec5; --silver-lo:#7d838b;
+  --chrome:linear-gradient(180deg,#fafafa 0%,#a9aeb5 48%,#e6e8eb 100%);
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 var(--sans);color:var(--silver);background-color:var(--carbon);
+  background-image:linear-gradient(27deg,#151515 5px,transparent 5px),linear-gradient(207deg,#151515 5px,transparent 5px),linear-gradient(27deg,#222 5px,transparent 5px),linear-gradient(207deg,#222 5px,transparent 5px),linear-gradient(90deg,#1b1b1b 10px,transparent 10px),linear-gradient(#1d1d1d 25%,#1a1a1a 25%,#1a1a1a 50%,transparent 50%,transparent 75%,#242424 75%,#242424);
+  background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+a{color:var(--silver-hi)}
+:focus-visible{outline:2px solid var(--silver-hi);outline-offset:3px}
+.chrome{font-family:var(--serif);font-weight:700;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(19,19,19,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--silver)}
+nav ul a:hover{color:var(--silver-hi)}
+.hero{text-align:center;padding:28px 0 8px}
+.hero img{width:min(720px,100%);height:auto;border-radius:6px;display:block;margin:0 auto}
+.hero p{max-width:52ch;margin:22px auto 0;font-size:1.1rem}
+.btn{display:inline-block;margin-top:22px;padding:12px 26px;border:1px solid var(--silver);background:linear-gradient(180deg,#2a2c30,#18191b);color:var(--silver-hi);font:inherit;font-weight:600;cursor:pointer;border-radius:3px;text-decoration:none}
+.btn:hover{background:linear-gradient(180deg,#3a3d42,#222428)}
+section{padding:56px 0}
+h2{font-size:2rem;margin:0 0 6px}
+.sub{margin:0 0 26px;color:var(--silver-lo)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px;padding:14px;background:rgba(10,10,10,.7);border:1px solid var(--line);border-radius:4px}
+label{display:flex;flex-direction:column;font-size:.85rem;gap:4px;color:var(--silver)}
+select,input,textarea{font:inherit;padding:9px 10px;background:#0e0e0f;color:var(--silver-hi);border:1px solid var(--line);border-radius:3px;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{background:rgba(14,14,15,.92);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.photo{aspect-ratio:4/3;background:linear-gradient(135deg,#26282c,#0f0f10);display:flex;align-items:center;justify-content:center;color:var(--silver-lo);font-family:var(--serif)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1.2rem}
+.meta{color:var(--silver-lo);font-size:.92rem}
+.price{font-family:var(--serif);font-size:1.5rem;color:var(--silver-hi);margin-top:auto}
+.empty{padding:30px;text-align:center;border:1px dashed var(--line)}
+dialog{max-width:640px;width:calc(100% - 32px);background:#141415;color:var(--silver);border:1px solid var(--silver-lo);border-radius:4px;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog .body{padding:22px}
+dialog h3{margin:0 0 4px;font-size:1.6rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0}
+dt{color:var(--silver-lo)}dd{margin:0;color:var(--silver-hi)}
+.close{float:right}
+form{display:grid;gap:14px;max-width:560px}
+form input,form textarea{width:100%}
+footer{border-top:1px solid var(--line);background:rgba(8,8,8,.85);padding:28px 0;font-size:.9rem;color:var(--silver-lo)}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.card:hover{border-color:var(--silver)}}
+@media (max-width:560px){nav ul{gap:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand chrome" href="#accueil">BY MOTORCARS</a>
+  <ul><li><a href="#catalogue">Véhicules</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero" id="accueil"><div class="wrap">
+  <img src="logo_bymotorcars.jpg" alt="Logo By Motorcars : un bouclier avec une voiture et une poignée de main, « L’automobile en toute confiance »">
+  <p>Des véhicules sélectionnés un par un, présentés avec leurs vraies informations. Venez les voir, les essayer, en parler.</p>
+  <a class="btn" href="#catalogue">Voir les véhicules</a>
+</div></header>
+
+<section id="catalogue"><div class="wrap">
+  <h2 class="chrome">Nos véhicules</h2>
+  <p class="sub" id="count"></p>
+  <div class="filters">
+    <label>Marque<select id="fMarque"><option value="">Toutes</option></select></label>
+    <label>Prix maximum (€)<input id="fPrix" type="number" min="0" step="500" placeholder="Sans limite"></label>
+    <label>Trier par<select id="fTri">
+      <option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option>
+      <option value="km-asc">Kilométrage croissant</option><option value="annee-desc">Année la plus récente</option>
+    </select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="chrome">Nous contacter</h2>
+  <p class="sub">Une question sur un véhicule ? Écrivez-nous, nous répondons rapidement.</p>
+  <form id="contactForm">
+    <label>Nom<input name="nom" required autocomplete="name"></label>
+    <label>Téléphone ou e-mail<input name="contact" required></label>
+    <label>Véhicule concerné<input name="vehicule" id="cVehicule" placeholder="Facultatif"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Envoyer le message</button>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <strong class="chrome">BY MOTORCARS</strong> – L’automobile en toute confiance<br>
+  [SASU] – SIRET [91457456100017] – TVA [FR28914574561] – [10 Parc d'activité des 4 chemins, 95540 Méry-sur-Oise]<br>
+  Hébergeur : [à compléter] – <a href="#">Mentions légales</a> – <a href="#">Politique de confidentialité</a>
+</div></footer>
+
+<dialog id="fiche"><div class="body"></div></dialog>
+
+<script>
+/* ===== RÉGLAGES : à modifier ===== */
+const CONFIG = { email: "bymotorcars@gmail.com", telephone: "[à compléter]" };
+
+/* ===== VÉHICULES : ajoutez une entrée par annonce (les 3 ci-dessous sont des exemples) =====
+   photos : liste de chemins d’images, ex. ["photos/golf-1.webp", "photos/golf-2.webp"] */
+const VEHICULES = [
+  { id:"ex-1", marque:"Volkswagen", modele:"Golf 8 1.5 TSI", annee:2021, km:48200, prix:21900, carburant:"Essence", boite:"Manuelle", puissance:"130 ch",
+    description:"Exemple d’annonce. Entretien à jour, deux clés, carnet complet.", photos:[] },
+  { id:"ex-2", marque:"Peugeot", modele:"3008 BlueHDi", annee:2019, km:92500, prix:16400, carburant:"Diesel", boite:"Automatique", puissance:"130 ch",
+    description:"Exemple d’annonce. Première main, révision récente.", photos:[] },
+  { id:"ex-3", marque:"BMW", modele:"Série 3 320d", annee:2018, km:121000, prix:19800, carburant:"Diesel", boite:"Automatique", puissance:"190 ch",
+    description:"Exemple d’annonce. Pack M Sport, historique d’entretien disponible.", photos:[] }
+];
+
+const $ = s => document.querySelector(s);
+const eur = n => n.toLocaleString("fr-FR") + " €";
+const kmf = n => n.toLocaleString("fr-FR") + " km";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+[...new Set(VEHICULES.map(v => v.marque))].sort().forEach(m => $("#fMarque").add(new Option(m, m)));
+
+function photo(v){
+  return v.photos && v.photos.length
+    ? `<img src="${esc(v.photos[0])}" alt="${esc(v.marque + " " + v.modele)}" loading="lazy">`
+    : "Photo à venir";
+}
+
+function render(){
+  const marque = $("#fMarque").value, max = parseInt($("#fPrix").value, 10), tri = $("#fTri").value;
+  let l = VEHICULES.filter(v => (!marque || v.marque === marque) && (!max || v.prix <= max));
+  const [k, d] = tri.split("-");
+  l.sort((a, b) => (d === "asc" ? 1 : -1) * (a[k] - b[k]));
+  $("#count").textContent = l.length + (l.length > 1 ? " véhicules disponibles" : " véhicule disponible");
+  $("#grid").innerHTML = l.length ? l.map(v => `
+    <article class="card">
+      <div class="photo">${photo(v)}</div>
+      <div class="body">
+        <h3>${esc(v.marque)} ${esc(v.modele)}</h3>
+        <div class="meta">${v.annee} – ${kmf(v.km)} – ${esc(v.carburant)}</div>
+        <div class="price">${eur(v.prix)}</div>
+        <button class="btn" data-id="${esc(v.id)}">Voir la fiche</button>
+      </div>
+    </article>`).join("") : `<p class="empty">Aucun véhicule ne correspond à ces critères. Élargissez le prix ou la marque.</p>`;
+}
+
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  const v = VEHICULES.find(x => x.id === b.dataset.id);
+  const imgs = (v.photos || []).map(p => `<img src="${esc(p)}" alt="" loading="lazy" style="width:100%;margin-bottom:8px;border-radius:3px">`).join("");
+  $("#fiche .body").innerHTML = `
+    <button class="btn close" id="fermer" type="button">Fermer</button>
+    <h3 class="chrome">${esc(v.marque)} ${esc(v.modele)}</h3>
+    <div class="price">${eur(v.prix)}</div>
+    ${imgs}
+    <dl><dt>Année</dt><dd>${v.annee}</dd><dt>Kilométrage</dt><dd>${kmf(v.km)}</dd>
+    <dt>Énergie</dt><dd>${esc(v.carburant)}</dd><dt>Boîte</dt><dd>${esc(v.boite)}</dd>
+    <dt>Puissance</dt><dd>${esc(v.puissance)}</dd></dl>
+    <p>${esc(v.description)}</p>
+    <a class="btn" href="#contact" id="demander">Demander des informations</a>`;
+  $("#fiche").showModal();
+  $("#fermer").onclick = () => $("#fiche").close();
+  $("#demander").onclick = () => { $("#cVehicule").value = v.marque + " " + v.modele + " " + v.annee; $("#fiche").close(); };
+});
+$("#fiche").addEventListener("click", e => { if (e.target.id === "fiche") e.target.close(); });
+["fMarque", "fPrix", "fTri"].forEach(id => $("#" + id).addEventListener("input", render));
+
+/* Contact : ouvre le mail du visiteur. Pour un envoi direct depuis le site, remplacez par Formspree ou Web3Forms. */
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const corps = `Nom : ${f.get("nom")}\nContact : ${f.get("contact")}\nVéhicule : ${f.get("vehicule")}\n\n${f.get("message")}`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Demande By Motorcars – " + (f.get("vehicule") || "renseignement"))}&body=${encodeURIComponent(corps)}`;
+});
+
+render();
+</script>
+</body>
+</html>
